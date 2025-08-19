@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  service1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: 00089/node-service1:latest
+    ports:
+      - "3002:3000"
+    environment:
+      - PORT=3000
+    networks:
+      - app-network
+
+  service2:
+    build:
+      context: ./service2
+      dockerfile: Dockerfile
+    image: 00089/node-service2:latest
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
